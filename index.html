@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canada &amp; Montreal Board Game Deals</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #0d625b;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+      --brand: #1e293b;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --green-border: #bbf7d0;
+      --blue-bg: #e0f2fe;
+      --blue-text: #075985;
+      --blue-border: #bae6fd;
+      --rose-bg: #ffe4e6;
+      --rose-text: #9f1239;
+      --rose-border: #fecdd3;
+      --star: #f59e0b;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #115e59 100%);
+      color: #fff;
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+    }
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+      white-space: nowrap;
+    }
+    .source-badge.live {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+    .source-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+    .source-badge.live .dot {
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Main Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      border: 0;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-tab:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .nav-tab.active {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-tab .count-pill {
+      margin-left: 6px;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      color: inherit;
+    }
+    .nav-tab.active .count-pill {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 18px 0 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filters Panel */
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      flex: 1 1 280px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      display: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-active {
+      background: var(--amber-bg);
+      border-color: #fbbf24;
+      color: var(--amber-text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .control-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    select, .price-slider {
+      width: 100%;
+    }
+    select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    select:focus { outline: none; border-color: var(--accent); }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .bracket-pills, .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent-text); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-width: 210px;
+    }
+    .slider-wrap input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Toolbar above results */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .results-summary {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .view-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+      position: relative;
+    }
+    .deal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .deal-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text);
+    }
+    .star-btn {
+      border: 0;
+      background: transparent;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #cbd5e1;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: transform 0.12s, color 0.12s;
+      flex-shrink: 0;
+    }
+    .star-btn:hover { transform: scale(1.15); color: #f59e0b; }
+    .star-btn.saved { color: var(--star); }
+    .store-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: -4px;
+    }
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .sale-price {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .reg-price {
+      font-size: 0.86rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .disc-badge {
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .disc-badge.hot {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .b-verified { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .b-oracle { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .b-ding { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .b-new { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+    .b-low { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .b-stock { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+    .genre-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .genre-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .notes-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .date-text {
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+    .deal-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .deal-link:hover { text-decoration: underline; }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 860px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Stores Grid */
+    .stores-intro {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .store-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .store-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .store-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      padding: 18px 0 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-light);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 16px 12px 14px; }
+      .brand-title { font-size: 1.2rem; }
+      .slider-wrap { margin-left: 0; width: 100%; }
+      .deals-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div>
+          <h1 class="brand-title">🎲 Canada &amp; Montreal Board Game Deals</h1>
+          <p class="brand-subtitle">Live CAD tracker for Canadian online shops, Montreal local stores, Ding &amp; Dent finds &amp; Board Game Oracle drops</p>
+        </div>
+        <div id="sourceBadge" class="source-badge" title="Data source status">
+          <span class="dot"></span>
+          <span id="sourceBadgeText">Snapshot Dec 20, 2026 • Link Sheet CSV for live updates</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist">
+        <button id="tabDeals" class="nav-tab active" role="tab" aria-selected="true" onclick="switchTab('deals')">
+          Deals <span id="tabDealsCount" class="count-pill">0</span>
+        </button>
+        <button id="tabStores" class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('stores')">
+          Stores &amp; Shipping <span id="tabStoresCount" class="count-pill">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DEALS VIEW -->
+    <section id="viewDeals">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Matching Deals</div>
+          <div id="kpiCount" class="kpi-value">0</div>
+          <div id="kpiCountSub" class="kpi-sub">of 0 total deals</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Discount</div>
+          <div id="kpiAvgDisc" class="kpi-value">—</div>
+          <div class="kpi-sub">on items with % listed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Biggest Discount</div>
+          <div id="kpiMaxDisc" class="kpi-value">—</div>
+          <div id="kpiMaxDiscSub" class="kpi-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verified In-Stock</div>
+          <div id="kpiVerified" class="kpi-value">0</div>
+          <div id="kpiDingSub" class="kpi-sub">0 Ding &amp; Dent</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Saved Wishlist</div>
+          <div id="kpiFavs" class="kpi-value">0</div>
+          <div class="kpi-sub">saved on this device</div>
+        </div>
+      </div>
+
+      <div class="filters-panel">
+        <div class="search-row">
+          <div class="search-wrap">
+            <input id="searchInput" class="search-input" type="text" placeholder="Search title, store, genre, condition, or notes..." oninput="handleSearchInput()" />
+            <button id="clearSearchBtn" class="clear-search" onclick="clearSearch()" title="Clear search">✕</button>
+          </div>
+          <button id="favToggleBtn" class="btn" onclick="toggleFavoritesOnly()">★ Saved Only (<span id="favCountInline">0</span>)</button>
+          <button class="btn" onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label class="control-label" for="storeFilter">Store</label>
+            <select id="storeFilter" onchange="renderDeals()"></select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="conditionFilter">Condition</label>
+            <select id="conditionFilter" onchange="renderDeals()">
+              <option value="All">All Conditions</option>
+              <option value="New">New</option>
+              <option value="Ding & Dent">Ding &amp; Dent</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="statusFilter">Verification</label>
+            <select id="statusFilter" onchange="renderDeals()">
+              <option value="All">All Statuses</option>
+              <option value="Verified">Verified In-Stock</option>
+              <option value="Oracle Tracked">Oracle Tracked</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="discountFilter">Min Discount</label>
+            <select id="discountFilter" onchange="renderDeals()">
+              <option value="0">All Discounts</option>
+              <option value="15">15%+ off</option>
+              <option value="25">25%+ off</option>
+              <option value="40">40%+ off</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="stockFilter">Stock Status</label>
+            <select id="stockFilter" onchange="renderDeals()">
+              <option value="All">All Stock</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock / Last Copy</option>
+              <option value="Check Stock">Check Stock</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="sortSelect">Sort By</label>
+            <select id="sortSelect" onchange="renderDeals()">
+              <option value="discount_desc">Biggest Discount %</option>
+              <option value="price_asc">Lowest Price</option>
+              <option value="price_desc">Highest Price</option>
+              <option value="date_desc">Newest Added</option>
+              <option value="title_asc">Game A–Z</option>
+              <option value="store_asc">Store A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <span class="control-label">Price:</span>
+          <div id="priceBrackets" class="bracket-pills">
+            <button class="pill active" data-bracket="all" onclick="setPriceBracket('all')">All</button>
+            <button class="pill" data-bracket="under25" onclick="setPriceBracket('under25')">Under $25</button>
+            <button class="pill" data-bracket="25to60" onclick="setPriceBracket('25to60')">$25–$60</button>
+            <button class="pill" data-bracket="60to100" onclick="setPriceBracket('60to100')">$60–$100</button>
+            <button class="pill" data-bracket="100plus" onclick="setPriceBracket('100plus')">$100+</button>
+          </div>
+          <div class="slider-wrap">
+            <span>Max:</span>
+            <input id="maxPriceSlider" class="price-slider" type="range" min="10" max="250" step="5" value="250" oninput="onPriceSliderChange()" />
+            <strong id="maxPriceLabel">Any</strong>
+          </div>
+        </div>
+
+        <div class="price-row" style="margin-bottom:0;">
+          <span class="control-label">Genre:</span>
+          <div id="genrePills" class="genre-pills"></div>
+        </div>
+      </div>
+
+      <div class="results-toolbar">
+        <div id="resultsSummary" class="results-summary">Showing 0 deals</div>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button id="btnGrid" class="view-btn active" onclick="setViewMode('grid')">Card Grid</button>
+          <button id="btnTable" class="view-btn" onclick="setViewMode('table')">Compact Table</button>
+        </div>
+      </div>
+
+      <div id="dealsGrid" class="deals-grid"></div>
+      <div id="dealsTableWrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px;"></th>
+              <th>Game</th>
+              <th>Store</th>
+              <th class="num">Sale</th>
+              <th class="num">Reg.</th>
+              <th class="num">Disc.</th>
+              <th>Condition</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="dealsTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        <p style="margin:0 0 10px; font-weight:600;">No deals match your current filters.</p>
+        <button class="btn" onclick="resetFilters()">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- STORES VIEW -->
+    <section id="viewStores" class="hidden">
+      <div class="filters-panel" style="margin-top:18px;">
+        <div class="search-row" style="margin-bottom:0;">
+          <div class="search-wrap">
+            <input id="storeSearchInput" class="search-input" type="text" placeholder="Filter stores by name, city, shipping, or notes..." oninput="renderStores()" />
+          </div>
+          <select id="storeStatusFilter" style="max-width:190px;" onchange="renderStores()">
+            <option value="All">All Stores</option>
+            <option value="Watched">Watched</option>
+            <option value="Suggested">Suggested</option>
+          </select>
+        </div>
+      </div>
+      <p id="storesSummary" class="stores-intro"></p>
+      <div id="storesGrid" class="stores-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Prices in CAD before tax • Confirm final stock, condition, and Quebec shipping on each store page • Favorites saved locally in your browser.
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // LIVE GOOGLE SHEET CSV CONFIGURATION
+    // Google Sheet shared as "Anyone with the link — Viewer" (gviz CSV endpoints)
+    // =========================================================================
+    const DEALS_CSV_URL = "https://docs.google.com/spreadsheets/d/10NKjVwJs6AdHPhMsC_FweR7SOv5KcrJ9cLPg_v-HV0w/gviz/tq?tqx=out:csv&sheet=Deals";
+    const STORES_CSV_URL = "https://docs.google.com/spreadsheets/d/10NKjVwJs6AdHPhMsC_FweR7SOv5KcrJ9cLPg_v-HV0w/gviz/tq?tqx=out:csv&sheet=Stores";
+
+    // =========================================================================
+    // EMBEDDED FALLBACK SNAPSHOT (50 Deals • 14 Stores • Dec 20, 2026)
+    // =========================================================================
+    const FALLBACK_DEALS = [
+      { DateAdded: "2026-12-18", Title: "Superstore 3000", Store: "401 Games", SalePrice: 8.95, RegularPrice: 39.95, DiscountPct: 78, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Family, Tile-Laying", Notes: "Family tile-laying", URL: "https://store.401games.ca/products/superstore-3000" },
+      { DateAdded: "2026-12-18", Title: "Rorschach", Store: "401 Games", SalePrice: 8.95, RegularPrice: 29.95, DiscountPct: 70, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Family, Party / Trivia, Deduction", Notes: "Family/party deduction", URL: "https://store.401games.ca/products/rorschach" },
+      { DateAdded: "2026-12-18", Title: "Pandemic Legacy: Season 0", Store: "401 Games", SalePrice: 54.95, RegularPrice: 94.95, DiscountPct: 42, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Co-op, Legacy, Strategy", Notes: "Co-op legacy strategy", URL: "https://store.401games.ca/products/pandemic-legacy-season-0" },
+      { DateAdded: "2026-12-18", Title: "Pandemic Legacy: Season 2 (Yellow)", Store: "401 Games", SalePrice: 54.95, RegularPrice: 94.95, DiscountPct: 42, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Co-op, Legacy, Strategy", Notes: "Co-op legacy strategy", URL: "https://store.401games.ca/products/pandemic-legacy-season-2-yellow" },
+      { DateAdded: "2026-12-18", Title: "Wits & Wagers Deluxe", Store: "401 Games", SalePrice: 55.95, RegularPrice: 79.95, DiscountPct: 30, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Family, Party / Trivia", Notes: "Family/party trivia", URL: "https://store.401games.ca/products/wits-wagers-deluxe" },
+      { DateAdded: "2026-12-18", Title: "Eldritch Horror", Store: "401 Games", SalePrice: 54.95, RegularPrice: 71.95, DiscountPct: 24, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Co-op, Strategy", Notes: "Co-op strategy", URL: "https://store.401games.ca/products/eldritch-horror" },
+      { DateAdded: "2026-12-18", Title: "Cthulhu: Death May Die", Store: "401 Games", SalePrice: 104.95, RegularPrice: 119.95, DiscountPct: 13, Condition: "New", Stock: "10+ online", Status: "Verified", Genres: "Co-op, Miniatures", Notes: "Co-op miniatures", URL: "https://store.401games.ca/products/cthulhu-death-may-die" },
+      { DateAdded: "2026-12-18", Title: "Arkwright (Anniversary Edition)", Store: "BoardGameBliss", SalePrice: 94.46, RegularPrice: 134.95, DiscountPct: 30, Condition: "New", Stock: "10+ (limit 2)", Status: "Verified", Genres: "Heavy Strategy, Strategy", Notes: "BGG 7.8", URL: "https://www.boardgamebliss.com/products/arkwright-1" },
+      { DateAdded: "2026-12-18", Title: "Orléans: Big Box", Store: "BoardGameBliss", SalePrice: 228.95, RegularPrice: 315.66, DiscountPct: 27, Condition: "New", Stock: "Low Stock", Status: "Verified", Genres: "Bag-Building, Strategy", Notes: "Only a few left", URL: "https://www.boardgamebliss.com/products/orleans-big-box" },
+      { DateAdded: "2026-12-18", Title: "Vantage", Store: "BoardGameBliss", SalePrice: 94.95, RegularPrice: 122.40, DiscountPct: 22, Condition: "New", Stock: "10+ in stock", Status: "Verified", Genres: "Co-op, Strategy", Notes: "Open-world co-op, BGG 8.1", URL: "https://www.boardgamebliss.com/products/vantage" },
+      { DateAdded: "2026-12-18", Title: "Eclipse: Second Dawn for the Galaxy", Store: "BoardGameBliss", SalePrice: 187.95, RegularPrice: 236.95, DiscountPct: 21, Condition: "New", Stock: "Low Stock", Status: "Verified", Genres: "4X, Heavy Strategy, Strategy", Notes: "Fewer than 10 left, BGG 8.4", URL: "https://www.boardgamebliss.com/products/eclipse-second-dawn-for-the-galaxy" },
+      { DateAdded: "2026-12-18", Title: "7 Wonders: Duel", Store: "BoardGameBliss", SalePrice: 30.95, RegularPrice: 37.99, DiscountPct: 19, Condition: "New", Stock: "10+ in stock", Status: "Verified", Genres: "2-Player, Strategy", Notes: "BGG 8.1", URL: "https://www.boardgamebliss.com/products/7-wonders-duel" },
+      { DateAdded: "2026-12-18", Title: "Skull King (New Edition)", Store: "BoardGameBliss", SalePrice: 19.95, RegularPrice: 23.95, DiscountPct: 17, Condition: "New", Stock: "10+ in stock", Status: "Verified", Genres: "Family, Trick-Taking", Notes: "BGG 7.5", URL: "https://www.boardgamebliss.com/products/skull-king-black-box-grandpa-becks-games-edition-new-edition" },
+      { DateAdded: "2026-12-18", Title: "Lost Ruins of Arnak", Store: "BoardGameBliss", SalePrice: 55.95, RegularPrice: 59.95, DiscountPct: 7, Condition: "New", Stock: "10+ in stock", Status: "Verified", Genres: "Deck / Worker, Strategy", Notes: "BGG 8.1", URL: "https://www.boardgamebliss.com/products/lost-ruins-of-arnak" },
+      { DateAdded: "2026-12-18", Title: "Coffee Traders (Standard Edition)", Store: "BoardGameBliss", SalePrice: 52.95, RegularPrice: 74.95, DiscountPct: 29, Condition: "New", Stock: "Last 1 in stock", Status: "Verified", Genres: "Heavy Strategy, Strategy", Notes: "56% off CA median; last copy!", URL: "https://www.boardgamebliss.com/products/coffee-traders-standard-edition" },
+      { DateAdded: "2026-12-18", Title: "Dune: Imperium – Uprising", Store: "Screen Free Games", SalePrice: 64.94, RegularPrice: 89.99, DiscountPct: 28, Condition: "New", Stock: "In stock", Status: "Verified", Genres: "Deck / Worker, Strategy", Notes: "Top-rated standalone deck/worker strategy", URL: "https://screenfreegames.com/products/dune-imperium-uprising" },
+      { DateAdded: "2026-12-18", Title: "The Lord of the Rings: Duel for Middle-earth", Store: "Screen Free Games", SalePrice: 41.94, RegularPrice: 54.99, DiscountPct: 25, Condition: "New", Stock: "In stock", Status: "Verified", Genres: "2-Player, Strategy", Notes: "Based on 7 Wonders Duel system", URL: "https://screenfreegames.com/collections/strategy-games" },
+      { DateAdded: "2026-12-18", Title: "Horseless Carriage", Store: "Meeplemart", SalePrice: 139.95, RegularPrice: 185.95, DiscountPct: 25, Condition: "New", Stock: "In stock", Status: "Verified", Genres: "Heavy Strategy, Strategy", Notes: "Splotter Spellen heavy euro", URL: "https://www.meeplemart.com/clearance-4106.aspx" },
+      { DateAdded: "2026-12-18", Title: "Patchwork: Halloween Edition", Store: "Great Boardgames", SalePrice: 24.71, RegularPrice: 34.95, DiscountPct: 29, Condition: "New", Stock: "In stock (limit 1)", Status: "Verified", Genres: "2-Player, Tile-Laying, Family", Notes: "Compare to standard $34.95", URL: "https://www.greatboardgames.ca/games/patchwork-1-2" },
+      { DateAdded: "2026-12-18", Title: "Flip 7", Store: "Mission: Fun & Games", SalePrice: 10.95, RegularPrice: 21.50, DiscountPct: 49, Condition: "New", Stock: "In stock (limit 1–3)", Status: "Verified", Genres: "Family, Party / Trivia", Notes: "Typical CAD ~$20–$23", URL: "https://boardgames.ca/products/flip-7" },
+      { DateAdded: "2026-12-18", Title: "Double Seven", Store: "Maître des Jeux", SalePrice: 29.99, RegularPrice: 39.99, DiscountPct: 25, Condition: "New", Stock: "In stock", Status: "Verified", Genres: "Family, Gateway", Notes: "Local North Shore (Saint-Eustache)", URL: "https://maitredesjeux.com/collections/rabais" },
+      { DateAdded: "2026-12-18", Title: "Bacon Blitz", Store: "Maître des Jeux", SalePrice: 17.97, RegularPrice: 24.99, DiscountPct: 28, Condition: "New", Stock: "In stock", Status: "Verified", Genres: "Family, Party / Trivia", Notes: "Local North Shore (Saint-Eustache)", URL: "https://maitredesjeux.com/collections/rabais" },
+      { DateAdded: "2026-12-18", Title: "Gentes", Store: "Amazon.ca", SalePrice: 21.95, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Strategy, Heavy Strategy", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Jaipur", Store: "Amazon.ca", SalePrice: 20.74, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "2-Player, Family, Gateway", Notes: "30-day low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Heat: Heavy Rain", Store: "Amazon.ca", SalePrice: 31.96, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Expansion, Family, Strategy", Notes: "30-day low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Ticket to Ride: Rails & Sails", Store: "Amazon.ca", SalePrice: 63.49, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Family, Gateway, Strategy", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Mansions of Madness: 2nd Ed.", Store: "Amazon.ca", SalePrice: 105.94, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Co-op, Miniatures", Notes: "30-day low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Mille Fiori", Store: "Amazon.ca", SalePrice: 39.61, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Family, Strategy", Notes: "Flagged on Board Game Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Outfoxed!", Store: "Amazon.ca", SalePrice: 24.34, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Family, Co-op, Deduction", Notes: "Flagged on Board Game Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "The Gallerist", Store: "Game Shack", SalePrice: 121.99, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Heavy Strategy, Strategy", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Horizons of Spirit Island", Store: "Game Shack", SalePrice: 28.99, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Co-op, Strategy", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "The Grizzled", Store: "Game Shack", SalePrice: 23.99, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Co-op, Family", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Lacrimosa", Store: "Game Shack", SalePrice: 73.99, RegularPrice: null, DiscountPct: null, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Heavy Strategy, Strategy", Notes: "52-week low on Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { DateAdded: "2026-12-18", Title: "Brass: Birmingham", Store: "BoardGameBliss", SalePrice: 69.95, RegularPrice: null, DiscountPct: 31, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Heavy Strategy, Strategy", Notes: "31% off CA median on Oracle", URL: "https://www.boardgameoracle.com/en-CA/discounts" },
+      { DateAdded: "2026-12-18", Title: "Bärenpark", Store: "BoardGameBliss", SalePrice: 29.95, RegularPrice: null, DiscountPct: 44, Condition: "New", Stock: "Check Stock", Status: "Oracle Tracked", Genres: "Family, Tile-Laying", Notes: "44% off CA median on Oracle", URL: "https://www.boardgameoracle.com/en-CA/discounts" },
+      { DateAdded: "2026-12-19", Title: "Commissioned", Store: "BoardGameBliss", SalePrice: 17.95, RegularPrice: 54.95, DiscountPct: 67, Condition: "Ding & Dent", Stock: "Only a few left", Status: "Verified", Genres: "Strategy, Co-op", Notes: "BGG 7.2, 2-6p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/products/commissioned-minor-damage" },
+      { DateAdded: "2026-12-19", Title: "Gulo Gulo", Store: "BoardGameBliss", SalePrice: 26.69, RegularPrice: 47.95, DiscountPct: 44, Condition: "Ding & Dent", Stock: "Last 1 (limit 2)", Status: "Verified", Genres: "Family", Notes: "BGG 6.8, 2-6p kids; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/collections/bgg-top-kids-games/products/gulo-gulo-minor-damage" },
+      { DateAdded: "2026-12-19", Title: "Horrified: D&D Ravenloft", Store: "BoardGameBliss", SalePrice: 27.96, RegularPrice: 39.95, DiscountPct: 30, Condition: "Ding & Dent", Stock: "Fewer than 10", Status: "Verified", Genres: "Co-op, Family", Notes: "BGG 7.3, 1-5p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/products/horrified-dungeons-dragons-ravenloft-minor-damage" },
+      { DateAdded: "2026-12-19", Title: "Hamburg: Special Edition", Store: "BoardGameBliss", SalePrice: 91.08, RegularPrice: 121.45, DiscountPct: 25, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Heavy Strategy, Strategy", Notes: "BGG 7.5, 1-5p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/products/hamburg-the-classic-special-edition-minor-damage" },
+      { DateAdded: "2026-12-19", Title: "Giga-Robo!", Store: "BoardGameBliss", SalePrice: 91.46, RegularPrice: 121.95, DiscountPct: 25, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Strategy, 2-Player", Notes: "BGG 8.3, 2-4p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/products/giga-robo-minor-damage" },
+      { DateAdded: "2026-12-19", Title: "Boop the Halls", Store: "BoardGameBliss", SalePrice: 26.95, RegularPrice: 31.95, DiscountPct: 16, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "2-Player, Family", Notes: "BGG 7.2, 2p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/products/boop-the-halls-box-damage" },
+      { DateAdded: "2026-12-19", Title: "Cascadia: Landmarks (KS Ed.)", Store: "BoardGameBliss", SalePrice: 41.20, RegularPrice: 48.47, DiscountPct: 15, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Expansion, Family, Strategy", Notes: "BGG 7.7, 1-6p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/products/cascadia-landmarks-kickstarter-edition-box-damage" },
+      { DateAdded: "2026-12-19", Title: "Fabulantica", Store: "BoardGameBliss", SalePrice: 30.95, RegularPrice: 35.95, DiscountPct: 14, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Family", Notes: "BGG 7.0, 2-5p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/collections/bgg-top-kids-games/products/fabulantica-box-damage" },
+      { DateAdded: "2026-12-19", Title: "Chronicles of Drunagor: Age of Darkness", Store: "BoardGameBliss", SalePrice: 135.95, RegularPrice: 151.95, DiscountPct: 11, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Co-op, Miniatures", Notes: "BGG 8.2, 1-5p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/collections/dents-and-dings/products/chronicles-of-drunagor-age-of-darkness-box-damage" },
+      { DateAdded: "2026-12-19", Title: "Estate: Raise the Realm", Store: "BoardGameBliss", SalePrice: 94.45, RegularPrice: 104.95, DiscountPct: 10, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Strategy", Notes: "BGG 7.6, 1-5p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/collections/new-dec-7-13-2026/products/estate-raise-the-realm-standard-edition-minor-damage" },
+      { DateAdded: "2026-12-20", Title: "Trekking the National Parks: 3rd Ed.", Store: "BoardGameBliss", SalePrice: 42.71, RegularPrice: 56.95, DiscountPct: 25, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Family", Notes: "BGG 7.4, 1-5p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/products/trekking-the-national-parks-third-edition-box-damage" },
+      { DateAdded: "2026-12-20", Title: "LOTR: Journeys in Middle-Earth", Store: "BoardGameBliss", SalePrice: 101.95, RegularPrice: 119.95, DiscountPct: 15, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Co-op, Miniatures", Notes: "BGG 7.9, 1-5p; Final Sale (Box Damage)", URL: "https://www.boardgamebliss.com/collections/dice-tower-top-100-peoples-choice-2024/products/the-lord-of-the-rings-journeys-in-middle-earth-box-damage" },
+      { DateAdded: "2026-12-20", Title: "Ticket to Ride (Refresh)", Store: "BoardGameBliss", SalePrice: 53.95, RegularPrice: 61.95, DiscountPct: 13, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Family, Gateway", Notes: "BGG 7.4, 2-5p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/collections/days-of-wonder/products/ticket-to-ride-refresh-minor-damage" },
+      { DateAdded: "2026-12-20", Title: "The Red Cathedral", Store: "BoardGameBliss", SalePrice: 31.95, RegularPrice: 35.95, DiscountPct: 11, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Strategy", Notes: "BGG 7.7, 1-4p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/collections/bgg-top-strategy-games/products/the-red-cathedral-minor-damage" },
+      { DateAdded: "2026-12-20", Title: "Star Trek: Captain's Chair – Second Contact", Store: "BoardGameBliss", SalePrice: 30.55, RegularPrice: 33.95, DiscountPct: 10, Condition: "Ding & Dent", Stock: "Last 1", Status: "Verified", Genres: "Expansion, Strategy", Notes: "BGG 9.1, 1-2p; Final Sale (Minor Damage)", URL: "https://www.boardgamebliss.com/products/star-trek-captains-chair-second-contact-minor-damage" }
+    ];
+
+    const FALLBACK_STORES = [
+      { Store: "401 Games", Location: "Canada — Online", Status: "Watched", QuebecShipping: "Check store", Notes: "442 markdowns online", URL: "https://store.401games.ca/collections/board-games-sales" },
+      { Store: "BoardGameBliss", Location: "ON — Online", Status: "Watched", QuebecShipping: "Free at $175 CAD", Notes: "Regular sale, clearance & Ding & Dent (final sale)", URL: "https://www.boardgamebliss.com/collections/current-sale" },
+      { Store: "Maître des Jeux", Location: "Saint-Eustache, QC", Status: "Watched", QuebecShipping: "Free at $75 CAD", Notes: "60 board games on sale; local North Shore", URL: "https://maitredesjeux.com/collections/rabais" },
+      { Store: "Amazon.ca", Location: "Canada", Status: "Watched", QuebecShipping: "Check Prime/store", Notes: "Tracked via Board Game Oracle", URL: "https://www.boardgameoracle.com/en-CA/pricedrop/daily" },
+      { Store: "Collector's Avenue", Location: "Montreal, QC", Status: "Watched", QuebecShipping: "Check store", Notes: "12 board games tagged in 262-item sale", URL: "https://collectorsavenue.com/collections/sales" },
+      { Store: "L'Abyss", Location: "Montreal, QC", Status: "Watched", QuebecShipping: "Check store", Notes: "Direct automated access blocked", URL: "https://abyssgamestore.ca/collections/on-special" },
+      { Store: "Le Valet d'Coeur", Location: "Montreal, QC", Status: "Watched", QuebecShipping: "Check store", Notes: "In-store/newsletter promos (no indexed public sale page)", URL: "" },
+      { Store: "Imaginaire", Location: "Montreal / QC", Status: "Watched", QuebecShipping: "Check store", Notes: "Check seasonally/newsletter", URL: "" },
+      { Store: "L'As des Jeux", Location: "Quebec", Status: "Suggested", QuebecShipping: "Free at $99 CAD", Notes: "194 clearance items", URL: "https://www.asdesjeux.com/en/collections/liquidation-50-jeux-de-societe" },
+      { Store: "Meeplemart", Location: "Toronto, ON", Status: "Suggested", QuebecShipping: "Free at $150 CAD", Notes: "348 clearance items", URL: "https://www.meeplemart.com/clearance-4106.aspx" },
+      { Store: "Great Boardgames", Location: "Waterloo, ON", Status: "Suggested", QuebecShipping: "Check store", Notes: "230 sale items", URL: "https://www.greatboardgames.ca/games/sale-items" },
+      { Store: "Screen Free Games", Location: "BC/AB", Status: "Suggested", QuebecShipping: "Free at $250+ CAD", Notes: "Strategy & family deals", URL: "https://screenfreegames.com/collections/strategy-games" },
+      { Store: "Always Games", Location: "Laval, QC", Status: "Suggested", QuebecShipping: "Free at $200 CAD", Notes: "1296 Blvd Curé-Labelle; 4.9/5 rating; dedicated clearance page", URL: "https://alwaysgames.ca/collections/all-board-games/clearance" },
+      { Store: "BoardGamesNMore", Location: "Pierrefonds, QC", Status: "Suggested", QuebecShipping: "Local pickup available", Notes: "Montreal West Island; active specials page", URL: "https://www.boardgamesnmore.com/special" }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const FAV_KEY = "bg_deals_wishlist_v1";
+    let deals = [];
+    let stores = [];
+    let activeGenre = "All";
+    let priceBracket = "all";
+    let maxSliderLimit = 250;
+    let favoritesOnly = false;
+    let viewMode = "grid";
+    let favorites = loadFavorites();
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+      } catch (e) {}
+    }
+    function dealKey(d) {
+      return `${(d.Title || "").trim().toLowerCase()}__${(d.Store || "").trim().toLowerCase()}__${(d.Condition || "New").trim().toLowerCase()}`;
+    }
+
+    // =========================================================================
+    // RFC-4180 CSV PARSER (supports quotes, escaped quotes, commas & newlines)
+    // =========================================================================
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      let i = 0;
+      // Strip UTF-8 BOM if present
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+
+      while (i < text.length) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') {
+              field += '"';
+              i += 2;
+              continue;
+            } else {
+              inQuotes = false;
+              i++;
+              continue;
+            }
+          } else {
+            field += c;
+            i++;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+            i++;
+          } else if (c === ",") {
+            row.push(field);
+            field = "";
+            i++;
+          } else if (c === "\r") {
+            if (text[i + 1] === "\n") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (c === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else {
+            field += c;
+            i++;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    }
+
+    function rowsToObjects(rows) {
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (r[idx] !== undefined ? r[idx] : "").trim();
+        });
+        return obj;
+      });
+    }
+
+    function toNumberOrNull(v) {
+      if (v === null || v === undefined || v === "") return null;
+      if (typeof v === "number") return Number.isFinite(v) ? v : null;
+      const cleaned = String(v).replace(/[$,%\s]/g, "");
+      if (cleaned === "") return null;
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function normalizeDeal(raw) {
+      const sale = toNumberOrNull(raw.SalePrice);
+      const reg = toNumberOrNull(raw.RegularPrice);
+      let disc = toNumberOrNull(raw.DiscountPct);
+      if (disc === null && sale !== null && reg !== null && reg > 0 && sale <= reg) {
+        disc = Math.round(((reg - sale) / reg) * 100);
+      }
+      return {
+        DateAdded: (raw.DateAdded || "").trim(),
+        Title: (raw.Title || "").trim(),
+        Store: (raw.Store || "").trim(),
+        SalePrice: sale,
+        RegularPrice: reg,
+        DiscountPct: disc,
+        Condition: (raw.Condition || "New").trim() || "New",
+        Stock: (raw.Stock || "").trim(),
+        Status: (raw.Status || "Verified").trim(),
+        Genres: (raw.Genres || "").trim(),
+        Notes: (raw.Notes || "").trim(),
+        URL: (raw.URL || "").trim()
+      };
+    }
+
+    function normalizeStore(raw) {
+      return {
+        Store: (raw.Store || "").trim(),
+        Location: (raw.Location || "").trim(),
+        Status: (raw.Status || "Suggested").trim(),
+        QuebecShipping: (raw.QuebecShipping || "Check store").trim(),
+        Notes: (raw.Notes || "").trim(),
+        URL: (raw.URL || "").trim()
+      };
+    }
+
+    function setBadge(isLive, text) {
+      const badge = document.getElementById("sourceBadge");
+      const label = document.getElementById("sourceBadgeText");
+      if (isLive) badge.classList.add("live");
+      else badge.classList.remove("live");
+      label.textContent = text;
+    }
+
+    async function initData() {
+      let liveLoadedDeals = false;
+      let liveLoadedStores = false;
+      let usedFallbackOnError = false;
+
+      if (DEALS_CSV_URL && DEALS_CSV_URL.trim() !== "") {
+        try {
+          const res = await fetch(DEALS_CSV_URL.trim(), { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          const parsed = rowsToObjects(parseCSV(text))
+            .map(normalizeDeal)
+            .filter(d => d.Title !== "");
+          if (parsed.length > 0) {
+            deals = parsed;
+            liveLoadedDeals = true;
+          }
+        } catch (err) {
+          console.warn("Deals CSV fetch failed, falling back to snapshot:", err);
+          usedFallbackOnError = true;
+        }
+      }
+
+      if (STORES_CSV_URL && STORES_CSV_URL.trim() !== "") {
+        try {
+          const res = await fetch(STORES_CSV_URL.trim(), { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          const parsed = rowsToObjects(parseCSV(text))
+            .map(normalizeStore)
+            .filter(s => s.Store !== "");
+          if (parsed.length > 0) {
+            stores = parsed;
+            liveLoadedStores = true;
+          }
+        } catch (err) {
+          console.warn("Stores CSV fetch failed, falling back to snapshot:", err);
+          usedFallbackOnError = true;
+        }
+      }
+
+      if (!liveLoadedDeals) deals = FALLBACK_DEALS.map(normalizeDeal);
+      if (!liveLoadedStores) stores = FALLBACK_STORES.map(normalizeStore);
+
+      if (liveLoadedDeals) {
+        const now = new Date();
+        const ts = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const dt = now.toLocaleDateString([], { month: "short", day: "numeric" });
+        setBadge(true, `Live from Google Sheet • Updated ${dt}, ${ts}`);
+      } else if (usedFallbackOnError) {
+        setBadge(false, "Offline / CSV unreachable • Showing Dec 20, 2026 snapshot");
+      } else {
+        setBadge(false, "Snapshot Dec 20, 2026 • Link Sheet CSV for live updates");
+      }
+
+      // Dynamically set price slider ceiling
+      const maxPrice = deals.reduce((m, d) => (d.SalePrice && d.SalePrice > m ? d.SalePrice : m), 200);
+      maxSliderLimit = Math.max(250, Math.ceil(maxPrice / 10) * 10);
+      const slider = document.getElementById("maxPriceSlider");
+      slider.max = String(maxSliderLimit);
+      slider.value = String(maxSliderLimit);
+      document.getElementById("maxPriceLabel").textContent = "Any";
+
+      document.getElementById("tabDealsCount").textContent = String(deals.length);
+      document.getElementById("tabStoresCount").textContent = String(stores.length);
+
+      buildDynamicFilters();
+      renderDeals();
+      renderStores();
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtPrice(n) {
+      if (n === null || n === undefined || !Number.isFinite(n)) return "—";
+      return "$" + n.toFixed(2);
+    }
+
+    function safeUrl(url) {
+      if (!url) return "";
+      const u = url.trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return "";
+    }
+
+    function getStockCategory(stock) {
+      const s = (stock || "").toLowerCase();
+      if (s.includes("check")) return "Check Stock";
+      if (s.includes("last") || s.includes("low") || s.includes("few")) return "Low Stock";
+      return "In Stock";
+    }
+
+    function buildDynamicFilters() {
+      // Stores dropdown
+      const storeSet = new Set(deals.map(d => d.Store).filter(Boolean));
+      const storeArr = [...storeSet].sort((a, b) => a.localeCompare(b));
+      const storeSel = document.getElementById("storeFilter");
+      storeSel.innerHTML = `<option value="All">All Stores (${storeArr.length})</option>` +
+        storeArr.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+
+      // Genre pills
+      const genreCounts = new Map();
+      deals.forEach(d => {
+        if (!d.Genres) return;
+        d.Genres.split(",").map(g => g.trim()).filter(Boolean).forEach(g => {
+          genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+        });
+      });
+      const sortedGenres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const container = document.getElementById("genrePills");
+      container.innerHTML = `<button class="pill ${activeGenre === "All" ? "active" : ""}" onclick="setGenre('All')">All</button>` +
+        sortedGenres.map(([g, c]) =>
+          `<button class="pill ${activeGenre === g ? "active" : ""}" data-genre="${esc(g)}" onclick="setGenre(${JSON.stringify(g).replace(/"/g, '&quot;')})">${esc(g)} (${c})</button>`
+        ).join("");
+    }
+
+    // =========================================================================
+    // FILTER HANDLERS
+    // =========================================================================
+    function switchTab(tab) {
+      const isDeals = tab === "deals";
+      document.getElementById("viewDeals").classList.toggle("hidden", !isDeals);
+      document.getElementById("viewStores").classList.toggle("hidden", isDeals);
+      document.getElementById("tabDeals").classList.toggle("active", isDeals);
+      document.getElementById("tabStores").classList.toggle("active", !isDeals);
+      document.getElementById("tabDeals").setAttribute("aria-selected", String(isDeals));
+      document.getElementById("tabStores").setAttribute("aria-selected", String(!isDeals));
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById("searchInput").value;
+      document.getElementById("clearSearchBtn").style.display = val ? "block" : "none";
+      renderDeals();
+    }
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      renderDeals();
+    }
+
+    function setGenre(g) {
+      activeGenre = g;
+      document.querySelectorAll("#genrePills .pill").forEach(btn => {
+        const bg = btn.getAttribute("data-genre") || "All";
+        btn.classList.toggle("active", bg === g);
+      });
+      renderDeals();
+    }
+
+    function setPriceBracket(b) {
+      priceBracket = b;
+      document.querySelectorAll("#priceBrackets .pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-bracket") === b);
+      });
+      if (b !== "all") {
+        const slider = document.getElementById("maxPriceSlider");
+        slider.value = String(maxSliderLimit);
+        document.getElementById("maxPriceLabel").textContent = "Any";
+      }
+      renderDeals();
+    }
+
+    function onPriceSliderChange() {
+      const val = Number(document.getElementById("maxPriceSlider").value);
+      const label = document.getElementById("maxPriceLabel");
+      if (val >= maxSliderLimit) {
+        label.textContent = "Any";
+      } else {
+        label.textContent = "≤ $" + val;
+        priceBracket = "all";
+        document.querySelectorAll("#priceBrackets .pill").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-bracket") === "all");
+        });
+      }
+      renderDeals();
+    }
+
+    function toggleFavoritesOnly() {
+      favoritesOnly = !favoritesOnly;
+      document.getElementById("favToggleBtn").classList.toggle("btn-active", favoritesOnly);
+      renderDeals();
+    }
+
+    function toggleFavorite(key, ev) {
+      if (ev) ev.stopPropagation();
+      if (favorites.has(key)) favorites.delete(key);
+      else favorites.add(key);
+      saveFavorites();
+      renderDeals();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById("btnGrid").classList.toggle("active", mode === "grid");
+      document.getElementById("btnTable").classList.toggle("active", mode === "table");
+      document.getElementById("dealsGrid").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("dealsTableWrap").classList.toggle("hidden", mode !== "table");
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      document.getElementById("storeFilter").value = "All";
+      document.getElementById("conditionFilter").value = "All";
+      document.getElementById("statusFilter").value = "All";
+      document.getElementById("discountFilter").value = "0";
+      document.getElementById("stockFilter").value = "All";
+      document.getElementById("sortSelect").value = "discount_desc";
+      activeGenre = "All";
+      priceBracket = "all";
+      favoritesOnly = false;
+      document.getElementById("favToggleBtn").classList.remove("btn-active");
+      document.getElementById("maxPriceSlider").value = String(maxSliderLimit);
+      document.getElementById("maxPriceLabel").textContent = "Any";
+      document.querySelectorAll("#priceBrackets .pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-bracket") === "all");
+      });
+      document.querySelectorAll("#genrePills .pill").forEach(btn => {
+        btn.classList.toggle("active", !btn.getAttribute("data-genre"));
+      });
+      renderDeals();
+    }
+
+    // =========================================================================
+    // RENDER DEALS
+    // =========================================================================
+    function getFilteredDeals() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const store = document.getElementById("storeFilter").value;
+      const cond = document.getElementById("conditionFilter").value;
+      const status = document.getElementById("statusFilter").value;
+      const minDisc = Number(document.getElementById("discountFilter").value) || 0;
+      const stock = document.getElementById("stockFilter").value;
+      const sliderMax = Number(document.getElementById("maxPriceSlider").value);
+      const useSlider = sliderMax < maxSliderLimit;
+      const sortBy = document.getElementById("sortSelect").value;
+
+      const filtered = deals.filter(d => {
+        if (favoritesOnly && !favorites.has(dealKey(d))) return false;
+        if (store !== "All" && d.Store !== store) return false;
+        if (cond !== "All") {
+          const isDing = (d.Condition || "").toLowerCase().includes("ding") || (d.Condition || "").toLowerCase().includes("damage");
+          if (cond === "Ding & Dent" && !isDing) return false;
+          if (cond === "New" && isDing) return false;
+        }
+        if (status !== "All" && d.Status !== status) return false;
+        if (minDisc > 0 && (d.DiscountPct === null || d.DiscountPct < minDisc)) return false;
+        if (stock !== "All" && getStockCategory(d.Stock) !== stock) return false;
+
+        if (activeGenre !== "All") {
+          const list = (d.Genres || "").split(",").map(g => g.trim());
+          if (!list.includes(activeGenre)) return false;
+        }
+
+        if (priceBracket !== "all" && d.SalePrice !== null) {
+          if (priceBracket === "under25" && !(d.SalePrice < 25)) return false;
+          if (priceBracket === "25to60" && !(d.SalePrice >= 25 && d.SalePrice <= 60)) return false;
+          if (priceBracket === "60to100" && !(d.SalePrice > 60 && d.SalePrice <= 100)) return false;
+          if (priceBracket === "100plus" && !(d.SalePrice > 100)) return false;
+        }
+        if (useSlider && (d.SalePrice === null || d.SalePrice > sliderMax)) return false;
+
+        if (q) {
+          const hay = `${d.Title} ${d.Store} ${d.Genres} ${d.Notes} ${d.Condition} ${d.Stock} ${d.Status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "discount_desc") {
+          const ad = a.DiscountPct ?? -1;
+          const bd = b.DiscountPct ?? -1;
+          if (bd !== ad) return bd - ad;
+          return (a.SalePrice ?? 99999) - (b.SalePrice ?? 99999);
+        }
+        if (sortBy === "price_asc") return (a.SalePrice ?? 99999) - (b.SalePrice ?? 99999);
+        if (sortBy === "price_desc") return (b.SalePrice ?? -1) - (a.SalePrice ?? -1);
+        if (sortBy === "date_desc") {
+          if (b.DateAdded !== a.DateAdded) return b.DateAdded.localeCompare(a.DateAdded);
+          return (b.DiscountPct ?? -1) - (a.DiscountPct ?? -1);
+        }
+        if (sortBy === "title_asc") return a.Title.localeCompare(b.Title);
+        if (sortBy === "store_asc") return a.Store.localeCompare(b.Store) || a.Title.localeCompare(b.Title);
+        return 0;
+      });
+
+      return filtered;
+    }
+
+    function renderKPIs(list) {
+      document.getElementById("kpiCount").textContent = String(list.length);
+      document.getElementById("kpiCountSub").textContent = `of ${deals.length} total deals`;
+
+      const withDisc = list.filter(d => d.DiscountPct !== null && Number.isFinite(d.DiscountPct));
+      if (withDisc.length > 0) {
+        const avg = Math.round(withDisc.reduce((s, d) => s + d.DiscountPct, 0) / withDisc.length);
+        document.getElementById("kpiAvgDisc").textContent = avg + "%";
+        const best = withDisc.reduce((best, d) => (d.DiscountPct > best.DiscountPct ? d : best), withDisc[0]);
+        document.getElementById("kpiMaxDisc").textContent = best.DiscountPct + "%";
+        document.getElementById("kpiMaxDiscSub").textContent = best.Title.length > 26 ? best.Title.slice(0, 25) + "…" : best.Title;
+      } else {
+        document.getElementById("kpiAvgDisc").textContent = "—";
+        document.getElementById("kpiMaxDisc").textContent = "—";
+        document.getElementById("kpiMaxDiscSub").textContent = "No % discounts in view";
+      }
+
+      const verifiedCount = list.filter(d => d.Status === "Verified").length;
+      const dingCount = list.filter(d => (d.Condition || "").toLowerCase().includes("ding")).length;
+      document.getElementById("kpiVerified").textContent = String(verifiedCount);
+      document.getElementById("kpiDingSub").textContent = `${dingCount} Ding & Dent`;
+
+      const totalSaved = deals.filter(d => favorites.has(dealKey(d))).length;
+      document.getElementById("kpiFavs").textContent = String(totalSaved);
+      document.getElementById("favCountInline").textContent = String(totalSaved);
+    }
+
+    function renderDeals() {
+      const list = getFilteredDeals();
+      renderKPIs(list);
+      document.getElementById("resultsSummary").textContent =
+        `Showing ${list.length} ${list.length === 1 ? "deal" : "deals"}${favoritesOnly ? " (saved wishlist)" : ""}`;
+
+      const grid = document.getElementById("dealsGrid");
+      const tbody = document.getElementById("dealsTableBody");
+      const empty = document.getElementById("emptyState");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        grid.classList.add("hidden");
+        document.getElementById("dealsTableWrap").classList.add("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.classList.toggle("hidden", viewMode !== "grid");
+      document.getElementById("dealsTableWrap").classList.toggle("hidden", viewMode !== "table");
+
+      // Cards
+      grid.innerHTML = list.map(d => {
+        const key = dealKey(d);
+        const isFav = favorites.has(key);
+        const isDing = (d.Condition || "").toLowerCase().includes("ding");
+        const stockCat = getStockCategory(d.Stock);
+        const url = safeUrl(d.URL);
+        const genresHtml = (d.Genres || "").split(",").map(g => g.trim()).filter(Boolean)
+          .map(g => `<span class="genre-tag">${esc(g)}</span>`).join("");
+        const discHtml = d.DiscountPct !== null
+          ? `<span class="disc-badge ${d.DiscountPct >= 30 ? "hot" : ""}">-${Math.round(d.DiscountPct)}%</span>`
+          : "";
+        const regHtml = d.RegularPrice !== null ? `<span class="reg-price">${fmtPrice(d.RegularPrice)}</span>` : "";
+
+        return `
+          <article class="deal-card">
+            <div class="card-top">
+              <h3 class="deal-title">${esc(d.Title)}</h3>
+              <button class="star-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite(${JSON.stringify(key).replace(/"/g, '&quot;')}, event)" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
+            </div>
+            <div class="store-line"><strong>${esc(d.Store)}</strong></div>
+            <div class="price-block">
+              <span class="sale-price">${fmtPrice(d.SalePrice)}</span>
+              ${regHtml}
+              ${discHtml}
+            </div>
+            <div class="badge-row">
+              <span class="badge ${d.Status === "Verified" ? "b-verified" : "b-oracle"}">${d.Status === "Verified" ? "✓ Verified" : "Oracle Tracked"}</span>
+              <span class="badge ${isDing ? "b-ding" : "b-new"}">${esc(d.Condition)}</span>
+              <span class="badge ${stockCat === "Low Stock" ? "b-low" : "b-stock"}">${esc(d.Stock || "Check Stock")}</span>
+            </div>
+            ${genresHtml ? `<div class="genre-tags">${genresHtml}</div>` : ""}
+            ${d.Notes ? `<p class="notes-text">${esc(d.Notes)}</p>` : ""}
+            <div class="card-footer">
+              <span class="date-text">${esc(d.DateAdded)}</span>
+              ${url ? `<a class="deal-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View Deal ↗</a>` : `<span class="date-text">No link</span>`}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Table
+      tbody.innerHTML = list.map(d => {
+        const key = dealKey(d);
+        const isFav = favorites.has(key);
+        const isDing = (d.Condition || "").toLowerCase().includes("ding");
+        const stockCat = getStockCategory(d.Stock);
+        const url = safeUrl(d.URL);
+        return `
+          <tr>
+            <td>
+              <button class="star-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite(${JSON.stringify(key).replace(/"/g, '&quot;')}, event)" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
+            </td>
+            <td>
+              <div style="font-weight:700;">${esc(d.Title)}</div>
+              ${d.Notes ? `<div style="font-size:0.74rem;color:var(--text-light);">${esc(d.Notes)}</div>` : ""}
+            </td>
+            <td>${esc(d.Store)}</td>
+            <td class="num" style="font-weight:700;">${fmtPrice(d.SalePrice)}</td>
+            <td class="num" style="color:var(--text-light);text-decoration:${d.RegularPrice !== null ? "line-through" : "none"};">${fmtPrice(d.RegularPrice)}</td>
+            <td class="num">${d.DiscountPct !== null ? `<span class="disc-badge ${d.DiscountPct >= 30 ? "hot" : ""}">-${Math.round(d.DiscountPct)}%</span>` : "—"}</td>
+            <td><span class="badge ${isDing ? "b-ding" : "b-new"}">${esc(d.Condition)}</span></td>
+            <td><span class="badge ${stockCat === "Low Stock" ? "b-low" : "b-stock"}">${esc(d.Stock || "Check Stock")}</span></td>
+            <td><span class="badge ${d.Status === "Verified" ? "b-verified" : "b-oracle"}">${esc(d.Status)}</span></td>
+            <td style="white-space:nowrap;font-size:0.76rem;color:var(--text-light);">${esc(d.DateAdded)}</td>
+            <td style="white-space:nowrap;">${url ? `<a class="deal-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // RENDER STORES
+    // =========================================================================
+    function renderStores() {
+      const q = document.getElementById("storeSearchInput").value.trim().toLowerCase();
+      const statusF = document.getElementById("storeStatusFilter").value;
+
+      const counts = new Map();
+      deals.forEach(d => {
+        const k = (d.Store || "").toLowerCase();
+        counts.set(k, (counts.get(k) || 0) + 1);
+      });
+
+      const list = stores.filter(s => {
+        if (statusF !== "All" && s.Status !== statusF) return false;
+        if (q) {
+          const hay = `${s.Store} ${s.Location} ${s.Status} ${s.QuebecShipping} ${s.Notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("storesSummary").textContent =
+        `Showing ${list.length} of ${stores.length} tracked Canadian & Montreal-area retailers.`;
+
+      document.getElementById("storesGrid").innerHTML = list.map(s => {
+        const url = safeUrl(s.URL);
+        const dealCount = counts.get((s.Store || "").toLowerCase()) || 0;
+        const isWatched = (s.Status || "").toLowerCase() === "watched";
+        return `
+          <article class="store-card">
+            <div class="store-card-head">
+              <h3 class="store-name">${esc(s.Store)}</h3>
+              <span class="badge ${isWatched ? "b-verified" : "b-blue"}" style="${isWatched ? "" : "background:var(--blue-bg);color:var(--blue-text);border-color:var(--blue-border);"}">${esc(s.Status)}</span>
+            </div>
+            <div class="store-meta">
+              <div><strong>Location:</strong> ${esc(s.Location)}</div>
+              <div><strong>Quebec Shipping:</strong> ${esc(s.QuebecShipping)}</div>
+              <div><strong>Active Deals Listed:</strong> ${dealCount}</div>
+            </div>
+            ${s.Notes ? `<p class="notes-text">${esc(s.Notes)}</p>` : ""}
+            <div class="card-footer">
+              ${url ? `<a class="btn btn-primary" style="padding:6px 12px;font-size:0.78rem;" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Visit Sale Page ↗</a>` : `<span class="date-text">No public sale page indexed</span>`}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    initData();
+  </script>
+</body>
+</html>
