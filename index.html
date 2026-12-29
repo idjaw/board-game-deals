@@ -497,6 +497,22 @@
       flex-wrap: wrap;
       gap: 4px;
     }
+    .pill.zero-count {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+    .fallback-banner {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .fallback-banner.show { display: block; }
     .genre-tag {
       font-size: 0.7rem;
       color: var(--text-muted);
@@ -688,6 +704,9 @@
         </div>
       </div>
 
+      <div id="fallbackBanner" class="fallback-banner" role="status">
+        <strong>Live Google Sheet unavailable:</strong> Showing the built-in Dec 20, 2026 snapshot (50 deals). Refresh when connected or verify the Sheet CSV link to load all live deals.
+      </div>
       <div class="filters-panel">
         <div class="search-row">
           <div class="search-wrap">
@@ -761,7 +780,7 @@
           </div>
           <div class="slider-wrap">
             <span>Max:</span>
-            <input id="maxPriceSlider" class="price-slider" type="range" min="10" max="250" step="5" value="250" oninput="onPriceSliderChange()" />
+            <input id="maxPriceSlider" class="price-slider" type="range" min="10" max="250" step="5" value="250" aria-label="Maximum sale price filter" oninput="onPriceSliderChange()" />
             <strong id="maxPriceLabel">Any</strong>
           </div>
         </div>
@@ -1113,15 +1132,19 @@
       if (!liveLoadedDeals) deals = FALLBACK_DEALS.map(normalizeDeal);
       if (!liveLoadedStores) stores = FALLBACK_STORES.map(normalizeStore);
 
+      const fbBanner = document.getElementById("fallbackBanner");
       if (liveLoadedDeals) {
         const now = new Date();
         const ts = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const dt = now.toLocaleDateString([], { month: "short", day: "numeric" });
         setBadge(true, `Live from Google Sheet • Updated ${dt}, ${ts}`);
+        if (fbBanner) fbBanner.classList.remove("show");
       } else if (usedFallbackOnError) {
         setBadge(false, "Offline / CSV unreachable • Showing Dec 20, 2026 snapshot");
+        if (fbBanner) fbBanner.classList.add("show");
       } else {
         setBadge(false, "Snapshot Dec 20, 2026 • Link Sheet CSV for live updates");
+        if (fbBanner) fbBanner.classList.add("show");
       }
 
       // Dynamically set price slider ceiling
@@ -1166,9 +1189,41 @@
 
     function getStockCategory(stock) {
       const s = (stock || "").toLowerCase();
-      if (s.includes("check")) return "Check Stock";
-      if (s.includes("last") || s.includes("low") || s.includes("few")) return "Low Stock";
+      if (s.includes("check") || s.includes("oracle") || s.includes("verify")) return "Check Stock";
+      if (s.includes("last") || s.includes("low") || s.includes("few") || /\d+\s*left/i.test(s)) return "Low Stock";
       return "In Stock";
+    }
+
+    function parseGenres(genresStr) {
+      if (!genresStr) return [];
+      return genresStr.split(/[,;]/).map(g => g.trim()).filter(Boolean);
+    }
+
+    function updateGenrePills(nonGenreFilteredDeals) {
+      const allGenres = new Set();
+      deals.forEach(d => parseGenres(d.Genres).forEach(g => allGenres.add(g)));
+
+      const genreCounts = new Map();
+      allGenres.forEach(g => genreCounts.set(g, 0));
+      nonGenreFilteredDeals.forEach(d => {
+        parseGenres(d.Genres).forEach(g => {
+          genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+        });
+      });
+      if (activeGenre !== "All" && !genreCounts.has(activeGenre)) {
+        genreCounts.set(activeGenre, 0);
+      }
+
+      const sortedGenres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const container = document.getElementById("genrePills");
+      container.innerHTML =
+        `<button class="pill ${activeGenre === "All" ? "active" : ""}" data-genre="All">All (${nonGenreFilteredDeals.length})</button>` +
+        sortedGenres.map(([g, c]) => {
+          const classes = ["pill"];
+          if (activeGenre === g) classes.push("active");
+          if (c === 0) classes.push("zero-count");
+          return `<button class="${classes.join(" ")}" data-genre="${esc(g)}">${esc(g)} (${c})</button>`;
+        }).join("");
     }
 
     function buildDynamicFilters() {
@@ -1178,21 +1233,7 @@
       const storeSel = document.getElementById("storeFilter");
       storeSel.innerHTML = `<option value="All">All Stores (${storeArr.length})</option>` +
         storeArr.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
-
-      // Genre pills
-      const genreCounts = new Map();
-      deals.forEach(d => {
-        if (!d.Genres) return;
-        d.Genres.split(",").map(g => g.trim()).filter(Boolean).forEach(g => {
-          genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
-        });
-      });
-      const sortedGenres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      const container = document.getElementById("genrePills");
-      container.innerHTML = `<button class="pill ${activeGenre === "All" ? "active" : ""}" onclick="setGenre('All')">All</button>` +
-        sortedGenres.map(([g, c]) =>
-          `<button class="pill ${activeGenre === g ? "active" : ""}" data-genre="${esc(g)}" onclick="setGenre(${JSON.stringify(g).replace(/"/g, '&quot;')})">${esc(g)} (${c})</button>`
-        ).join("");
+      updateGenrePills(deals);
     }
 
     // =========================================================================
@@ -1305,7 +1346,7 @@
     // =========================================================================
     // RENDER DEALS
     // =========================================================================
-    function getFilteredDeals() {
+    function getFilteredDeals(includeGenre = true) {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const store = document.getElementById("storeFilter").value;
       const cond = document.getElementById("conditionFilter").value;
@@ -1328,12 +1369,13 @@
         if (minDisc > 0 && (d.DiscountPct === null || d.DiscountPct < minDisc)) return false;
         if (stock !== "All" && getStockCategory(d.Stock) !== stock) return false;
 
-        if (activeGenre !== "All") {
-          const list = (d.Genres || "").split(",").map(g => g.trim());
+        if (includeGenre && activeGenre !== "All") {
+          const list = parseGenres(d.Genres);
           if (!list.includes(activeGenre)) return false;
         }
 
-        if (priceBracket !== "all" && d.SalePrice !== null) {
+        if (priceBracket !== "all") {
+          if (d.SalePrice === null) return false;
           if (priceBracket === "under25" && !(d.SalePrice < 25)) return false;
           if (priceBracket === "25to60" && !(d.SalePrice >= 25 && d.SalePrice <= 60)) return false;
           if (priceBracket === "60to100" && !(d.SalePrice > 60 && d.SalePrice <= 100)) return false;
@@ -1397,7 +1439,11 @@
     }
 
     function renderDeals() {
-      const list = getFilteredDeals();
+      const nonGenreList = getFilteredDeals(false);
+      updateGenrePills(nonGenreList);
+      const list = activeGenre === "All"
+        ? nonGenreList
+        : nonGenreList.filter(d => parseGenres(d.Genres).includes(activeGenre));
       renderKPIs(list);
       document.getElementById("resultsSummary").textContent =
         `Showing ${list.length} ${list.length === 1 ? "deal" : "deals"}${favoritesOnly ? " (saved wishlist)" : ""}`;
@@ -1426,7 +1472,7 @@
         const isDing = (d.Condition || "").toLowerCase().includes("ding");
         const stockCat = getStockCategory(d.Stock);
         const url = safeUrl(d.URL);
-        const genresHtml = (d.Genres || "").split(",").map(g => g.trim()).filter(Boolean)
+        const genresHtml = parseGenres(d.Genres)
           .map(g => `<span class="genre-tag">${esc(g)}</span>`).join("");
         const discHtml = d.DiscountPct !== null
           ? `<span class="disc-badge ${d.DiscountPct >= 30 ? "hot" : ""}">-${Math.round(d.DiscountPct)}%</span>`
@@ -1437,7 +1483,7 @@
           <article class="deal-card">
             <div class="card-top">
               <h3 class="deal-title">${esc(d.Title)}</h3>
-              <button class="star-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite(${JSON.stringify(key).replace(/"/g, '&quot;')}, event)" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
+              <button class="star-btn ${isFav ? "saved" : ""}" data-fav-key="${esc(key)}" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
             </div>
             <div class="store-line"><strong>${esc(d.Store)}</strong></div>
             <div class="price-block">
@@ -1470,7 +1516,7 @@
         return `
           <tr>
             <td>
-              <button class="star-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite(${JSON.stringify(key).replace(/"/g, '&quot;')}, event)" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
+              <button class="star-btn ${isFav ? "saved" : ""}" data-fav-key="${esc(key)}" title="${isFav ? "Remove from wishlist" : "Save to wishlist"}">${isFav ? "★" : "☆"}</button>
             </td>
             <td>
               <div style="font-weight:700;">${esc(d.Title)}</div>
@@ -1538,6 +1584,21 @@
         `;
       }).join("");
     }
+
+    // Delegated click handlers (avoid brittle inline onclick string interpolation)
+    document.getElementById("genrePills").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-genre]");
+      if (!btn) return;
+      setGenre(btn.getAttribute("data-genre") || "All");
+    });
+
+    function handleFavClick(ev) {
+      const btn = ev.target.closest("button[data-fav-key]");
+      if (!btn) return;
+      toggleFavorite(btn.getAttribute("data-fav-key"), ev);
+    }
+    document.getElementById("dealsGrid").addEventListener("click", handleFavClick);
+    document.getElementById("dealsTableBody").addEventListener("click", handleFavClick);
 
     initData();
   </script>
